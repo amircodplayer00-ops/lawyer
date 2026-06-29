@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دفتر وکالت منوچهر خیرخواه</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, sans-serif; direction: rtl; background: #fff; color: #222; }
+a { text-decoration: none; color: inherit; }
+.btn-gold { background: #B8860B; color: #fff; border: none; padding: 14px 32px; border-radius: 8px; font-size: 15px; font-weight: 500; cursor: pointer; display: inline-block; }
+.section { padding: 48px 32px; }
+.divider { border: none; border-top: 0.5px solid #e0d8cc; margin: 0; }
+.tag { display: inline-block; background: #FDF3DC; color: #7A5C00; border-radius: 999px; font-size: 12px; padding: 4px 14px; font-weight: 500; margin-bottom: 12px; }
+.service-card { background: #fff; border: 0.5px solid #e0d8cc; border-radius: 12px; padding: 20px; border-top: 3px solid #DAA520; }
+.stat { text-align: center; padding: 16px; }
+.stat-num { font-size: 28px; font-weight: 500; color: #B8860B; }
+.stat-label { font-size: 13px; color: #888; margin-top: 4px; }
+.testimonial-card { background: #faf7f2; border-radius: 12px; padding: 20px 24px; border-right: 4px solid #DAA520; }
+nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 32px; background: #2C2215; position: sticky; top: 0; z-index: 100; }
+.nav-logo { font-size: 18px; font-weight: 500; color: #DAA520; }
+.nav-links { display: flex; gap: 24px; font-size: 13px; color: #D4C4A0; }
+.hero { background: #2C2215; color: #F5E6C8; padding: 64px 32px; text-align: center; }
+.hero-photo { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; object-position: top center; border: 4px solid #DAA520; margin: 0 auto 20px; display: block; }
+.hero h1 { font-size: 28px; font-weight: 500; color: #F5E6C8; margin-bottom: 12px; line-height: 1.4; }
+.hero p { font-size: 15px; color: #C2B08A; max-width: 480px; margin: 0 auto 28px; line-height: 1.7; }
+.badge-strip { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; font-size: 13px; color: #DAA520; margin-top: 32px; }
+.badge-item { display: flex; align-items: center; gap: 6px; }
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 13px; color: #666; margin-bottom: 6px; }
+.field input, .field select, .field textarea { width: 100%; padding: 10px 14px; border: 0.5px solid #ccc; border-radius: 8px; font-size: 14px; font-family: inherit; color: #222; background: #fff; direction: rtl; }
+.field textarea { height: 100px; resize: vertical; }
+.msg { text-align: center; margin-top: 16px; font-size: 14px; border-radius: 8px; padding: 12px; display: none; }
+.msg.success { background: #EAF3DE; color: #3B6D11; }
+.msg.error { background: #FCEBEB; color: #A32D2D; }
+@media (max-width: 600px) { .section { padding: 36px 16px; } nav { padding: 14px 16px; } .hero { padding: 48px 16px; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">دفتر وکالت خیرخواه</span>
+  <div class="nav-links">
+    <a href="#services">خدمات</a>
+    <a href="#contact">تماس</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <img class="hero-photo" src="data:image/jpeg;base64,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" alt="منوچهر خیرخواه وکیل">
+  <div class="tag">وکیل پایه یک دادگستری</div>
+  <h1>منوچهر خیرخواه</h1>
+  <p>با سال‌ها تجربه در پرونده‌های حقوقی، کیفری و خانوادگی، کنار شما هستم تا بهترین نتیجه را برایتان به دست آورم.</p>
+  <button class="btn-gold" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">درخواست مشاوره</button>
+  <div class="badge-strip">
+    <div class="badge-item">✅ عضو کانون وکلا</div>
+    <div class="badge-item">⚡ پاسخگویی سریع</div>
+    <div class="badge-item">📞 ۰۹۱۲۰۶۶۲۵۷۰</div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section" style="background:#faf7f2;">
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px;">
+    <div class="stat"><div class="stat-num">+۱۰۰</div><div class="stat-label">پرونده موفق</div></div>
+    <div class="stat"><div class="stat-num">سال‌ها</div><div class="stat-label">تجربه</div></div>
+    <div class="stat"><div class="stat-num">۹۸٪</div><div class="stat-label">رضایت موکلین</div></div>
+    <div class="stat"><div class="stat-num">۲۴/۷</div><div class="stat-label">پشتیبانی</div></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section" id="services">
+  <div style="text-align:center; margin-bottom:28px;">
+    <div class="tag">حوزه‌های تخصصی</div>
+    <h2 style="font-size:20px; font-weight:500;">خدمات حقوقی</h2>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:16px;">
+    <div class="service-card"><div style="font-size:24px;margin-bottom:10px;">🏛️</div><p style="font-weight:500;font-size:14px;margin-bottom:6px;">حقوق تجاری</p><p style="font-size:12px;color:#888;line-height:1.6;">قراردادها، شرکت‌ها و دعاوی بازرگانی</p></div>
+    <div class="service-card"><div style="font-size:24px;margin-bottom:10px;">🏠</div><p style="font-weight:500;font-size:14px;margin-bottom:6px;">حقوق خانواده</p><p style="font-size:12px;color:#888;line-height:1.6;">طلاق، حضانت و ارث</p></div>
+    <div class="service-card"><div style="font-size:24px;margin-bottom:10px;">⚖️</div><p style="font-weight:500;font-size:14px;margin-bottom:6px;">امور کیفری</p><p style="font-size:12px;color:#888;line-height:1.6;">دفاع در پرونده‌های جزایی</p></div>
+    <div class="service-card"><div style="font-size:24px;margin-bottom:10px;">📄</div><p style="font-weight:500;font-size:14px;margin-bottom:6px;">ملک و اراضی</p><p style="font-size:12px;color:#888;line-height:1.6;">اسناد، معاملات و نزاع‌های ملکی</p></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section" style="background:#faf7f2;">
+  <div style="text-align:center; margin-bottom:24px;">
+    <div class="tag">نظر موکلین</div>
+    <h2 style="font-size:20px; font-weight:500;">آنچه می‌گویند</h2>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px;">
+    <div class="testimonial-card"><p style="font-size:13px;color:#666;line-height:1.7;margin-bottom:12px;">«با حمایت آقای خیرخواه پرونده‌ام به بهترین نتیجه رسید. کاملاً قابل اعتماد.»</p><p style="font-size:13px;font-weight:500;">محمد احمدی — تهران</p></div>
+    <div class="testimonial-card"><p style="font-size:13px;color:#666;line-height:1.7;margin-bottom:12px;">«در پرونده خانوادگی همراه و دلسوز بودند. از همه لحاظ راهنمایی‌ام کردند.»</p><p style="font-size:13px;font-weight:500;">سارا موسوی — اصفهان</p></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section" id="contact">
+  <div style="text-align:center; margin-bottom:28px;">
+    <div class="tag">درخواست مشاوره</div>
+    <h2 style="font-size:20px; font-weight:500; margin-bottom:6px;">فرم تماس</h2>
+    <p style="font-size:13px; color:#888;">اطلاعات خود را وارد کنید تا در اسرع وقت با شما تماس بگیریم</p>
+  </div>
+  <div style="max-width:480px; margin:0 auto;">
+    <div class="field"><label>نام و نام خانوادگی</label><input type="text" id="name" placeholder="مثال: علی رضایی"></div>
+    <div class="field"><label>شماره تلفن</label><input type="tel" id="phone" placeholder="مثال: ۰۹۱۲۱۲۳۴۵۶۷"></div>
+    <div class="field"><label>موضوع پرونده</label><select id="subject"><option value="">انتخاب کنید...</option><option>حقوق تجاری</option><option>حقوق خانواده</option><option>امور کیفری</option><option>ملک و اراضی</option><option>سایر</option></select></div>
+    <div class="field"><label>توضیحات</label><textarea id="desc" placeholder="خلاصه‌ای از موضوع پرونده را بنویسید..."></textarea></div>
+    <button class="btn-gold" id="submitBtn" onclick="sendToTelegram()" style="width:100%;">ارسال درخواست</button>
+    <div class="msg" id="msg"></div>
+  </div>
+</div>
+
+<div style="background:#2C2215; color:#C2B08A; text-align:center; padding:20px 32px;">
+  <div style="margin-bottom:10px; font-size:13px;">📞 ۰۹۱۲۰۶۶۲۵۷۰</div>
+  <div style="font-size:12px; color:#8A7A5A;">© ۱۴۰۳ دفتر وکالت منوچهر خیرخواه — تمامی حقوق محفوظ است</div>
+</div>
+
+<script>
+async function sendToTelegram() {
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const subject = document.getElementById('subject').value;
+  const desc = document.getElementById('desc').value.trim();
+  const btn = document.getElementById('submitBtn');
+  const msg = document.getElementById('msg');
+  if (!name || !phone || !subject) {
+    msg.style.display='block'; msg.className='msg error';
+    msg.textContent='لطفاً نام، شماره تلفن و موضوع پرونده را وارد کنید.'; return;
+  }
+  btn.disabled=true; btn.textContent='در حال ارسال...'; msg.style.display='none';
+  const TOKEN='8834094167:AAGs8XdiDQavhX6R4UjJwFIZAloxgjD02WA';
+  const CHAT_ID='5744381269';
+  const text='📋 درخواست مشاوره جدید
+
+👤 نام: '+name+'
+📞 تلفن: '+phone+'
+⚖️ موضوع: '+subject+'
+📝 توضیحات: '+(desc||'ندارد');
+  try {
+    const res=await fetch('https://api.telegram.org/bot'+TOKEN+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:CHAT_ID,text:text})});
+    const data=await res.json();
+    if(data.ok){
+      msg.style.display='block'; msg.className='msg success';
+      msg.textContent='✅ درخواست شما ثبت شد. به زودی با شما تماس می‌گیریم.';
+      document.getElementById('name').value=''; document.getElementById('phone').value='';
+      document.getElementById('subject').value=''; document.getElementById('desc').value='';
+    } else { throw new Error(); }
+  } catch(e) {
+    msg.style.display='block'; msg.className='msg error';
+    msg.textContent='خطا در ارسال. لطفاً دوباره امتحان کنید.';
+  }
+  btn.disabled=false; btn.textContent='ارسال درخواست';
+}
+</script>
+</body>
+</html>
